@@ -1,0 +1,18 @@
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs & Temporary Files
+*.log
+*.tmp
+*.bak
+
+# Local Dependencies & Test Artifacts
+node_modules/
+scratch/
+coverage/
+playwright-report/
+test-results/
