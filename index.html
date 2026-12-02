@@ -4,18 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>eventsika.in — Website Suspended</title>
+<title>Site Status</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23784eff'/%3E%3Cstop offset='100%25' stop-color='%235025d1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M16 7a9 9 0 1 0 9 9' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M16 11.5a4.5 4.5 0 1 0 4.5 4.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='1.6' fill='%23fff'/%3E%3Ccircle cx='23' cy='9' r='2.2' fill='%23ded4ff'/%3E%3C/svg%3E">
 <script>
   /* ==========================================================================
-     SITE CONFIGURATION
-     Edit the values below for your deployment. Leave unused fields as "".
+     MULTI-DOMAIN SITE CONFIGURATIONS
+     Each domain owns an isolated, frozen configuration object.
+     www.<domain> resolves automatically to its canonical apex key below.
      ========================================================================== */
-  window.SITE_CONFIG = {
-    websiteName: "",            // Optional display name for browser tab title
-    websiteDomain: "eventsika.in", // Suspended domain name
-    adminEmail: ""              // Optional administrator contact email
-  };
+  window.SITE_CONFIGS = Object.freeze({
+    "eventsika.in": Object.freeze({
+      websiteName: "Eventsika",
+      websiteDomain: "eventsika.in",
+      hostingStatus: "EXPIRED",
+      domainStatus: "EXPIRED",
+      expirationDate: "",
+      adminEmail: "",
+      renewalUrl: ""
+    }),
+    "koshaexperience.com": Object.freeze({
+      websiteName: "Kosha Experience",
+      websiteDomain: "koshaexperience.com",
+      hostingStatus: "EXPIRED",
+      domainStatus: "EXPIRED",
+      expirationDate: "",
+      adminEmail: "",
+      renewalUrl: ""
+    })
+  });
 </script>
 <style>
   :root {
@@ -148,6 +164,10 @@
     text-align: center;
   }
 
+  .notice-container[hidden] {
+    display: none;
+  }
+
   /* Small Hosting Emblem */
   .hero-emblem {
     position: relative;
@@ -204,7 +224,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 7px;
+    row-gap: 2px;
     max-width: 100%;
     margin-top: 16px;
     padding: 6px 14px;
@@ -222,14 +244,64 @@
     color: var(--brand-primary);
   }
 
+  .site-name-text {
+    color: var(--brand-deep);
+    font-weight: 700;
+  }
+
+  .site-name-text[hidden],
+  .domain-sep[hidden] {
+    display: none;
+  }
+
+  .domain-sep {
+    color: var(--brand-primary);
+    opacity: 0.6;
+  }
+
   .domain-text {
     overflow-wrap: anywhere;
   }
 
-  .domain-text.is-unconfigured {
-    font-weight: 500;
-    font-style: italic;
-    color: var(--brand-primary);
+  .expiry-note {
+    margin: 14px 0 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .expiry-note[hidden] {
+    display: none;
+  }
+
+  .btn-restore {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+    min-width: 220px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    background: var(--brand-primary);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .btn-restore:hover {
+    background: var(--brand-primary-hover);
+  }
+
+  .btn-restore:focus-visible {
+    outline: 3px solid var(--brand-focus-ring);
+    outline-offset: 3px;
+  }
+
+  .btn-restore[hidden] {
+    display: none;
   }
 
   /* Secondary Neutral Surface for Service Status + Restoration Notice */
@@ -423,6 +495,7 @@
 
     .domain-badge {
       margin-top: 14px;
+      font-size: 13.5px;
     }
 
     .action-surface {
@@ -471,7 +544,7 @@
 </header>
 
 <main>
-  <section class="notice-container" aria-labelledby="notice-title">
+  <section class="notice-container" id="notice-view" aria-labelledby="notice-title" hidden>
     <div class="hero-emblem" aria-hidden="true">
       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="3.5" width="18" height="7" rx="2.2" fill="#f4f1ff" />
@@ -489,12 +562,14 @@
     <h1 id="notice-title">This website has been suspended.</h1>
     <p class="hero-description">The hosting subscription and domain registration associated with this website have expired. Renewing the required services is necessary to restore access.</p>
 
-    <div class="domain-badge" aria-label="Affected domain">
+    <div class="domain-badge" aria-label="Affected website and domain">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="9" />
         <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
       </svg>
-      <span class="domain-text" id="domain-text">eventsika.in</span>
+      <span class="site-name-text" id="site-name" hidden></span>
+      <span class="domain-sep" id="domain-sep" aria-hidden="true" hidden>&middot;</span>
+      <span class="domain-text" id="domain-text"></span>
     </div>
 
     <div class="action-surface">
@@ -509,7 +584,7 @@
           </span>
           <span class="status-meta">
             <span class="status-label">Hosting Service</span>
-            <span class="status-value"><span class="status-dot" aria-hidden="true"></span>Status: <strong>EXPIRED</strong></span>
+            <span class="status-value"><span class="status-dot" aria-hidden="true"></span>Status: <strong id="hosting-status">EXPIRED</strong></span>
           </span>
         </li>
         <li class="status-item">
@@ -521,18 +596,33 @@
           </span>
           <span class="status-meta">
             <span class="status-label">Domain Registration</span>
-            <span class="status-value"><span class="status-dot" aria-hidden="true"></span>Status: <strong>EXPIRED</strong></span>
+            <span class="status-value"><span class="status-dot" aria-hidden="true"></span>Status: <strong id="domain-status">EXPIRED</strong></span>
           </span>
         </li>
       </ul>
+
+      <p class="expiry-note" id="expiry-note" hidden></p>
 
       <hr class="surface-divider">
 
       <div class="cta-block">
         <h2 class="cta-headline">Restore Website</h2>
         <p class="cta-supporting">Renew the required services to restore access to this website.</p>
+        <a class="btn-restore" id="restore-link" hidden>RESTORE WEBSITE</a>
       </div>
     </div>
+  </section>
+
+  <section class="notice-container" id="error-view" aria-labelledby="error-title" hidden>
+    <div class="hero-emblem" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v5M12 16.5h.01" />
+      </svg>
+    </div>
+
+    <h1 id="error-title">Configuration Not Found</h1>
+    <p class="hero-description">No site status configuration is active for this hostname. Please verify the domain mapping or contact the website administrator.</p>
   </section>
 </main>
 
@@ -547,45 +637,122 @@
 (function () {
   "use strict";
 
-  var cfg = window.SITE_CONFIG || {};
+  var configs = window.SITE_CONFIGS || {};
 
   function cleanString(value) {
     return typeof value === "string" ? value.trim() : "";
+  }
+
+  function normalizeHostname(rawHost) {
+    var host = cleanString(rawHost).toLowerCase();
+    host = host.replace(/:\d+$/, "").replace(/\.$/, "");
+    if (host.indexOf("www.") === 0) {
+      host = host.slice(4);
+    }
+    return host;
   }
 
   function isValidEmail(raw) {
     return /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(raw);
   }
 
-  // Domain & page title
-  var siteName = cleanString(cfg.websiteName);
-  var domainValue = cleanString(cfg.websiteDomain);
+  function isValidRenewalUrl(raw) {
+    if (!raw) return null;
+    try {
+      var parsed = new URL(raw);
+      if (parsed.protocol === "https:" && parsed.hostname && parsed.hostname.indexOf(".") !== -1) {
+        return parsed.href;
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function resolveTargetHostname() {
+    var rawHost = cleanString(window.location.hostname).toLowerCase();
+    var isLocalPreview = rawHost === "localhost" || rawHost === "127.0.0.1" || rawHost === "[::1]";
+    if (isLocalPreview) {
+      var previewParam = new URLSearchParams(window.location.search).get("domain");
+      if (previewParam) {
+        return normalizeHostname(previewParam);
+      }
+    }
+    return normalizeHostname(rawHost);
+  }
+
+  var noticeView = document.getElementById("notice-view");
+  var errorView = document.getElementById("error-view");
+  var lookupKey = resolveTargetHostname();
+  var activeConfig = Object.prototype.hasOwnProperty.call(configs, lookupKey) ? configs[lookupKey] : null;
+
+  if (!activeConfig) {
+    noticeView.hidden = true;
+    errorView.hidden = false;
+    document.title = "Configuration Error — Site Status";
+    return;
+  }
+
+  errorView.hidden = true;
+  noticeView.hidden = false;
+
+  var siteName = cleanString(activeConfig.websiteName);
+  var domainValue = cleanString(activeConfig.websiteDomain);
+  var hostingStatus = cleanString(activeConfig.hostingStatus) || "EXPIRED";
+  var domainStatus = cleanString(activeConfig.domainStatus) || "EXPIRED";
+  var expirationDate = cleanString(activeConfig.expirationDate);
+  var rawEmail = cleanString(activeConfig.adminEmail);
+  var validEmail = isValidEmail(rawEmail) ? rawEmail : "";
+  var validRenewalHref = isValidRenewalUrl(cleanString(activeConfig.renewalUrl));
+
+  var siteNameEl = document.getElementById("site-name");
+  var domainSepEl = document.getElementById("domain-sep");
   var domainEl = document.getElementById("domain-text");
 
-  if (domainValue) {
-    domainEl.textContent = domainValue;
-    domainEl.classList.remove("is-unconfigured");
+  if (siteName) {
+    siteNameEl.textContent = siteName;
+    siteNameEl.hidden = false;
   } else {
-    domainEl.textContent = "Domain not configured";
-    domainEl.classList.add("is-unconfigured");
+    siteNameEl.textContent = "";
+    siteNameEl.hidden = true;
   }
+
+  domainSepEl.hidden = !(siteName && domainValue);
+  domainEl.textContent = domainValue;
 
   if (siteName || domainValue) {
-    var label = siteName && domainValue && siteName !== domainValue
+    var titleLabel = siteName && domainValue && siteName !== domainValue
       ? siteName + " (" + domainValue + ")"
       : (siteName || domainValue);
-    document.title = label + " — Website Suspended";
+    document.title = titleLabel + " — Website Suspended";
   }
 
-  // Administrator email
-  var rawEmail = cleanString(cfg.adminEmail);
-  var validEmail = isValidEmail(rawEmail) ? rawEmail : "";
-  var mailtoHref = validEmail
-    ? "mailto:" + validEmail + "?subject=" + encodeURIComponent("Service restoration inquiry: " + (domainValue || siteName || "Suspended Website"))
-    : "";
+  document.getElementById("hosting-status").textContent = hostingStatus;
+  document.getElementById("domain-status").textContent = domainStatus;
+
+  var expiryNote = document.getElementById("expiry-note");
+  if (expirationDate) {
+    expiryNote.textContent = "Expiration date: " + expirationDate;
+    expiryNote.hidden = false;
+  } else {
+    expiryNote.textContent = "";
+    expiryNote.hidden = true;
+  }
+
+  var restoreLink = document.getElementById("restore-link");
+  if (validRenewalHref) {
+    restoreLink.href = validRenewalHref;
+    restoreLink.rel = "noopener noreferrer";
+    restoreLink.hidden = false;
+  } else {
+    restoreLink.removeAttribute("href");
+    restoreLink.removeAttribute("rel");
+    restoreLink.hidden = true;
+  }
 
   var footerContact = document.getElementById("footer-contact");
   if (validEmail) {
+    var mailtoHref = "mailto:" + validEmail + "?subject=" + encodeURIComponent("Service restoration inquiry: " + (domainValue || siteName || "Website"));
     footerContact.textContent = "For assistance, please contact the website administrator at ";
     var mailLink = document.createElement("a");
     mailLink.href = mailtoHref;
